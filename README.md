@@ -68,7 +68,8 @@ Pro trvalé vrácení změny v repozitáři použij standardní git revert a ná
 ```text
 karabiner.json       # kompletní konfigurace, jediný zdroj pravdy
 scripts/config.py   # check / import / export
-README.md           # dokumentace
+README.md           # instalace a technická dokumentace
+docs/               # katalog požadavků a akceptačních testů
 .gitignore          # lokální pomocné soubory
 ```
 
@@ -76,20 +77,21 @@ README.md           # dokumentace
 
 - Windows-like mapování se vztahuje na externí klávesnice s povoleným Modify events.
 - Vestavěná klávesnice je z komplexních pravidel vyloučena.
-- Citrix je vyloučen z obecných přemapování. Výjimkou je modul 04b (F1–F12); zařízení-specifické Simple Modifications platí i v Citrixu.
+- Citrix je vyloučen z obecných přemapování. Výjimkou je modul 04b (F1–F12) a nový modul 04c pro levé modifikátory Logitech v Citrixu; zařízení-specifické Simple Modifications platí i v Citrixu.
 - Modifikátory se globálně neprohazují. Ctrl zůstává Ctrl, Cmd zůstává Cmd a Option odpovídá Alt.
-- V systémových zkratkách se fyzická klávesa Cmd používá také jako ekvivalent Win. Vybrané původní Cmd zkratky tím získávají jiný význam.
+- V lokálních systémových zkratkách se Cmd používá jako ekvivalent Win pouze pro vybrané akce. Lokální otevření Finderu a výstřižky tímto způsobem jsou výslovně mimo rozsah. V Citrixu má fyzický popisek Start znamenat Win a popisek Alt znamenat Alt.
 
-Aktivní profil: Default profile. Všech sedm pravidel je v exportu povoleno (82 manipulátorů). Pořadí shora dolů:
+Aktivní profil: Default profile. V konfiguraci je osm aktivních pravidel (82 manipulátorů). Pořadí shora dolů:
 
 | Modul | Počet | Rozsah |
 | --- | ---: | --- |
 | 01 – Common shortcuts | 18 | Lokální aplikace mimo výjimky |
 | 02 – Text navigation | 14 | Lokální aplikace mimo výjimky a Finder |
 | 03 – Browser shortcuts | 19 | Chrome |
-| 04 – System shortcuts | 8 | Lokální aplikace mimo Citrix |
+| 04 – System shortcuts | 6 | Lokální aplikace mimo Citrix |
 | 05 – Finder shortcuts | 9 | Finder |
 | 06 – VS Code | 2 | VS Code; vyžaduje doplňkové keybindings |
+| 04c – Citrix Logitech left modifiers | 2 | Logitech K860 pouze v Citrixu |
 | 04b – Standard function keys | 12 | Externí klávesnice včetně Citrixu |
 
 **04b musí být poslední**, protože Karabiner použije první odpovídající komplexní manipulátor. Jinak zachytí F2, F5, F11 nebo Alt+F4 před specifičtějšími pravidly.
@@ -152,12 +154,10 @@ Výjimky: Citrix, Terminal, iTerm2, VS Code a Finder. Pravidla nerozlišují tex
 | --- | --- |
 | Alt+Tab / Alt+Shift+Tab | Přepínání aplikací vpřed / zpět |
 | Alt+F4 | Zavřít kartu nebo okno; v Chrome celé okno |
-| Win+E | Otevřít domovský adresář ve Finderu |
 | Win+R | Spotlight |
-| Win+Shift+S | Výřez obrazovky do schránky |
 | Win+L | Zamknout Mac |
 
-Alt+Tab používá `to_if_other_key_pressed`, takže lze držet Alt a opakovaně mačkat Tab. Jde o nativní přepínač **aplikací**, nikoli jednotlivých oken. Tento modul mění původní Cmd+E/R/L a Cmd+Shift+S i v lokálních vývojářských aplikacích.
+Alt+Tab používá `to_if_other_key_pressed`, takže lze držet Alt a opakovaně mačkat Tab. Jde o nativní přepínač **aplikací**, nikoli jednotlivých oken. Tento modul mění původní Cmd+R/L i v lokálních vývojářských aplikacích. Cmd+E a Cmd+Shift+S už nezachytává. Teams zachovává nativní Cmd+E pro hledání; Ctrl+E není požadováno. Výstřižky na Macu zůstávají nativní (Cmd+Shift+3/4/5, s Ctrl pro kopii do schránky u 3/4).
 
 ### 05 – Finder shortcuts
 
@@ -179,6 +179,10 @@ Ctrl+C/V/A zajišťuje obecný modul 01. Enter zůstává nativní (např. potvr
 Pravidlo převádí Ctrl+C/V na interní kombinace Ctrl+Alt+Shift+Cmd+C/V. Samo o sobě nezajišťuje kopírování ani vkládání: VS Code musí mít odpovídající uživatelské zkratky v `keybindings.json`, které rozlišují editor, terminál a výběr v terminálu.
 
 Tento soubor VS Code v repozitáři není. Modul 06 je v úplném exportu aktivní; pokud nemáš odpovídající keybindings, vypni jej v Karabineru a změnu případně exportuj. Cílem budoucí konfigurace je zachovat Ctrl+C jako přerušení procesu v terminálu bez výběru a umožnit kopírování při výběru. Plný Windows-like profil VS Code ani samostatného terminálu zatím není dokončen.
+
+### 04c – Citrix Logitech left modifiers
+
+Pouze Logitech K860 (1133/45913) a aktivní aplikace Citrix: left_option ↔ left_command. Cílem je respektovat fyzické popisky opt/start a cmd/alt; jde o implementovanou hypotézu vyžadující ověření skutečných vstupních key codes a regresní test ve vzdálených Windows. Lokální macOS a ostatní klávesnice se nemění.
 
 ### 04b – Standard function keys
 
@@ -202,11 +206,9 @@ Následující nastavení jsou mimo JSON a import je nemění:
 
 Při připojení nové externí klávesnice zkontroluj v Karabineru Devices → Modify events. Import není úplnou zálohou celého pracovního prostředí: systémové oprávnění, režim fyzické klávesnice, nastavení Citrixu a VS Code zůstávají samostatné.
 
-## Otevřené body
+## Požadavky a jejich stav
 
-- Systémové pravidlo Cmd+E (Win+E) otevírá Finder a může kolidovat s vyhledáváním v Teams. Jeho změna je samostatný úkol; tato reorganizace záměrně nemění žádné zkratky.
-- Modul 06 (VS Code) zůstává pilotní, přestože je v exportu aktivní.
-- Potvrdit pravý Ctrl, formátovací zkratky, Ctrl+Z/Y a stabilitu po restartu.
+Aktuální lidsky čitelný katalog je v [docs/README.md](docs/README.md). Rozlišuje implementaci v Gitu, potvrzené testy, poptávané neimplementované funkce a explicitní out-of-scope. Po každé změně konfigurace aktualizuj i příslušný požadavek; existence pravidla není důkaz úspěšného testu.
 
 ## Ověření a údržba
 
@@ -217,7 +219,7 @@ Při každé změně nejprve zazálohuj konfiguraci, měň pouze jeden modul, zk
 - Vestavěná klávesnice: zachované nativní chování.
 - Po restartu: ověř, že se Karabiner a virtuální HID ovladač inicializovaly a externí klávesnice je skutečně přemapována.
 
-V předchozím ručním testování prošla navigace v textu, Chrome včetně opravy zoomu, systémové zkratky, standardní F-klávesy a Finder. Ctrl+Z/Y, rozšířené formátování, pravý Ctrl, VS Code a stabilita po restartu nemají v této dokumentaci potvrzený kompletní akceptační test. Repozitář neobsahuje automatizované testy; uvedené mapování je popis uložených pravidel, nikoli záruka shodného chování ve všech aplikacích.
+V předchozím ručním testování prošla navigace v textu, Chrome včetně opravy zoomu, systémové zkratky, standardní F-klávesy a Finder. Ctrl+Z/Y, rozšířené formátování, pravý Ctrl, nové mapování levých modifikátorů v Citrixu, VS Code a stabilita po restartu nemají v této dokumentaci potvrzený kompletní akceptační test. Repozitář neobsahuje automatizované testy; uvedené mapování je popis uložených pravidel, nikoli záruka shodného chování ve všech aplikacích.
 
 ## Diagnostika
 
