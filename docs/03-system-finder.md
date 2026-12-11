@@ -15,8 +15,8 @@ Rozsah: lokální macOS na externí klávesnici. Win v kontextu zbývajících l
 | FND-04 | Ctrl+C/V/A: kopírovat, vložit, vybrat vše | REALIZOVÁNO / PASS |
 | FND-05 | Ctrl+C a následně Ctrl+Shift+V přesune soubor | REALIZOVÁNO / PASS |
 | FND-06 | Přesun pomocí Ctrl+X a Ctrl+V jako ve Windows | NEPOPTÁVÁNO / NEREALIZOVÁNO |
-| FND-07 | Enter zachová nativní chování Finderu: přejmenování vybraného souboru a potvrzení názvu | REALIZOVÁNO / TEST; otevření souboru pomocí Enter je OUT OF SCOPE |
-| FND-08 | Nativní mazání ve Finderu: Cmd+Backspace do koše, Cmd+Option+Backspace trvale; samotný Delete ani Shift+Delete se nepřemapovávají | REALIZOVÁNO / TEST; Windows-like mazání OUT OF SCOPE |
+| FND-07 | Enter zachová nativní chování Finderu: přejmenování vybraného souboru a potvrzení názvu | REALIZOVÁNO / PASS (aktivace přejmenování klávesou Enter, revize `da9c934`); potvrzení názvu nebylo samostatně testováno; otevření souboru pomocí Enter je OUT OF SCOPE |
+| FND-08 | Nativní mazání ve Finderu: Cmd+Backspace do koše, Cmd+Option+Backspace trvale; samotný Delete ani Shift+Delete se nepřemapovávají | REALIZOVÁNO / PASS (Delete a Cmd+Backspace, revize `da9c934`); trvalé mazání netestováno; Windows-like mazání OUT OF SCOPE |
 
 ## Explicitní out-of-scope
 

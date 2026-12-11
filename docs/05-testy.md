@@ -1,16 +1,16 @@
 # Akceptační testy
 
-## Nativní mazání a Enter ve Finderu – čeká na akceptaci
+## Revize `da9c934` – nativní mazání a Enter ve Finderu, 11. 12. 2026
 
-Použij pouze zkušební soubor, který můžeš přesunout do koše.
+**Výsledek: 3/3 PASS.** Potvrzeno uživatelem. Cílená akceptace uzavřena.
 
 | ID | Vstup ve Finderu | Očekávaný výsledek | Výsledek |
 | --- | --- | --- | --- |
-| FND-08 | Samotný Delete | Vybraný soubor zůstane na místě | Čeká |
-| FND-08 | Cmd+Backspace | Přesun zkušebního souboru do koše | Čeká |
-| FND-07 | Enter na vybraném souboru | Přejmenování, Enter potvrdí název | Čeká |
+| FND-08 | Samotný Delete | Vybraný soubor zůstane na místě | PASS |
+| FND-08 | Cmd+Backspace | Přesun zkušebního souboru do koše | PASS |
+| FND-07 | Enter na vybraném souboru | Aktivace přejmenování | PASS |
 
-Shift+Delete a Cmd+Option+Backspace nejsou nově mapovány; destruktivní test trvalého mazání není pro tuto změnu nutný. Ostatní moduly a Citrix se nemění.
+Shift+Delete a Cmd+Option+Backspace nejsou nově mapovány; trvalé mazání nebylo testováno a destruktivní test není pro tuto změnu nutný. Potvrzení názvu nebylo samostatně testováno. Ostatní moduly a Citrix se nemění.
 
 ## Revize `2ceced0` – cílená lokální akceptace 11. 12. 2026
 
