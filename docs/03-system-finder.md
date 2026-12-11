@@ -4,8 +4,8 @@ Rozsah: lokální macOS na externí klávesnici. Win v kontextu zbývajících l
 
 | ID | Požadované chování | Stav |
 | --- | --- | --- |
-| SYS-01 | Lokální Ctrl+E, Cmd+E ani emulované Win+E nesmí být globální zkratkou pro otevření Finderu | OUT OF SCOPE pro emulaci Win+E; odstranění mapování REALIZOVÁNO / TEST |
-| SYS-02 | Win+Shift+S není lokální zkratka pro výstřižky. Mac používá nativní Cmd+Shift+3/4/5 a Ctrl+Cmd+Shift+3/4 pro schránku | OUT OF SCOPE pro lokální emulaci; odstranění REALIZOVÁNO / TEST |
+| SYS-01 | Lokální Ctrl+E, Cmd+E ani emulované Win+E nesmí být globální zkratkou pro otevření Finderu | OUT OF SCOPE pro emulaci Win+E; odstranění mapování REALIZOVÁNO / PASS (Ctrl+E na Macu, Cmd+E v Teams) |
+| SYS-02 | Win+Shift+S není lokální zkratka pro výstřižky. Mac používá nativní Cmd+Shift+3/4/5 a Ctrl+Cmd+Shift+3/4 pro schránku | OUT OF SCOPE pro lokální emulaci; odstranění REALIZOVÁNO / PASS (Cmd+Shift+S, Cmd+Shift+4, Ctrl+Cmd+Shift+4) |
 | SYS-03 | Alt+Tab/Shift+Tab přepíná aplikace, včetně opakovaného Tab při držení Alt | REALIZOVÁNO / PASS |
 | SYS-04 | Alt+F4 zavře okno nebo kartu dle aplikace; Chrome celé okno | REALIZOVÁNO / PASS |
 | SYS-05 | Win+R (Cmd+R) otevře Spotlight, Win+L (Cmd+L) zamkne Mac | REALIZOVÁNO / PASS |

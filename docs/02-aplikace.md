@@ -14,7 +14,7 @@
 
 | ID | Požadavek | Stav |
 | --- | --- | --- |
-| APP-02 | Zachovat nativní Cmd+E pro hledání v lokálních desktopových Teams, neotevírat Finder | REALIZOVÁNO / TEST – odstraněno kolidující systémové mapování |
+| APP-02 | Zachovat nativní Cmd+E pro hledání v lokálních desktopových Teams, neotevírat Finder | REALIZOVÁNO / PASS – Cmd+E potvrzeno v desktopových Teams 11. 12. 2026 (revize `2ceced0`) |
 | APP-03 | Zavádět Ctrl+E jako alias vyhledávání v lokálních Teams | OUT OF SCOPE – uživatel výslovně nepožaduje |
 
 Žádné nové pravidlo pro Teams. Webové Teams nejsou předmětem změny.

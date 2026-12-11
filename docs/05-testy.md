@@ -1,15 +1,18 @@
 # Akceptační testy
 
-## Aktuální revize – čeká na test
+## Revize `2ceced0` – cílená lokální akceptace 11. 12. 2026
+
+**Výsledek: 5/5 PASS.** Potvrzeno uživatelem. Bez dalších poznámek. Citrix a širší regresní testy záměrně odloženy.
 
 Po stažení a importu (viz [README](../README.md)) ověř následující. Testuj na neuložené práci jen tam, kde nehrozí ztráta dat; pro zavírání použij prázdné okno.
 
 | ID | Prostředí / vstup | Očekávaný výsledek | Výsledek |
 | --- | --- | --- | --- |
-| SYS-01 | Mac: fyzický Ctrl+E a Cmd+E | Žádné globální otevření Finderu | Čeká |
-| APP-02 | Desktopové Teams: Cmd+E | Hledání v Teams, žádný Finder | Čeká |
-| SYS-02 | Mac: Cmd+Shift+S, případně fyzické opt/start+Shift+S | Žádný screenshot vyvolaný vlastním pravidlem; nativní aplikační funkce dovolena | Čeká |
-| SYS-02 | Mac: Cmd+Shift+4; Ctrl+Cmd+Shift+4 | Nativní výřez; druhá zkratka do schránky | Čeká |
+| SYS-01 | Mac: fyzický Ctrl+E | Žádné globální otevření Finderu | PASS |
+| APP-02 | Desktopové Teams: Cmd+E | Hledání v Teams, žádný Finder | PASS |
+| SYS-02 | Mac: Cmd+Shift+S | Žádný screenshot vyvolaný vlastním pravidlem; nativní aplikační funkce dovolena | PASS |
+| SYS-02 | Mac: Cmd+Shift+4 | Nativní výřez | PASS |
+| SYS-02 | Mac: Ctrl+Cmd+Shift+4 | Výřez do schránky | PASS |
 | HW-01 | Citrix: fyzické opt/start samostatně | Nabídka Start | Čeká |
 | CTX-02 | Citrix: opt/start+E/R/Shift+S | Průzkumník / Spustit / výstřižky Windows | Čeká |
 | CTX-02 | Citrix: cmd/alt+Tab a cmd/alt+F4 | Přepnutí aplikace / zavření okna | Čeká |

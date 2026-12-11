@@ -1,6 +1,6 @@
 # Katalog požadavků
 
-Zdrojem skutečného nastavení zůstává [karabiner.json](../karabiner.json). Katalog zachycuje požadavky a výsledky dosavadních testů. Nasazení poslední revize na Macu zatím není ověřeno.
+Zdrojem skutečného nastavení zůstává [karabiner.json](../karabiner.json). Katalog zachycuje požadavky a výsledky dosavadních testů. Lokální část změn z revize `2ceced0` byla 11. 12. 2026 potvrzena uživatelem (5/5 cílených testů PASS); Citrix a úplná regrese zatím nejsou ověřeny.
 
 | Stav | Význam |
 | --- | --- |
@@ -23,11 +23,11 @@ Zdrojem skutečného nastavení zůstává [karabiner.json](../karabiner.json). 
 
 ## Aktuální priority
 
-1. SYS-01 / APP-02: lokální Cmd+E nesmí otevírat Finder; zachovat nativní hledání v desktopových Teams. Ctrl+E v Teams není požadováno.
-2. SYS-02 / CTX-02: Win+Shift+S pouze ve Windows, na Macu nativní screenshoty.
-3. HW-01: fyzické opt/start = Win, cmd/alt = Alt v Citrixu.
+1. SYS-01 / APP-02: **PASS** – Ctrl+E neotevírá Finder, Cmd+E hledá v desktopových Teams. Ctrl+E v Teams není požadováno.
+2. SYS-02 / CTX-02: **lokální PASS**, Citrix čeká – Cmd+Shift+S nevyvolá výstřižek, nativní Cmd+Shift+4 a Ctrl+Cmd+Shift+4 fungují.
+3. HW-01: **TEST** – fyzické opt/start = Win, cmd/alt = Alt v Citrixu; odloženo do dalšího testování.
 
-Všechny tři změny jsou připravené v JSONu a čekají na akceptaci. Další práce: pravý Ctrl, Ctrl+Z/Y, formátování, stabilita po restartu. VS Code zůstává odložený.
+Cílená lokální akceptace je uzavřena. Citrix a širší regresní testy byly záměrně vynechány a zůstávají otevřené. Uživatel nyní pokračuje běžným používáním macOS; další úpravy podle skutečných problémů. Další práce: pravý Ctrl, Ctrl+Z/Y, formátování, stabilita po restartu. VS Code zůstává odložený.
 
 ## Pravidla údržby
 
