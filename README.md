@@ -1,66 +1,98 @@
 # Karabiner-Elements – Windows-like ovládání macOS
 
-Modulární konfigurace [Karabiner-Elements](https://karabiner-elements.pqrs.org/) pro uživatele zvyklého na Windows, který pracuje na macOS a současně používá vzdálené Windows přes Citrix Workspace.
+Kompletní konfigurace [Karabiner-Elements](https://karabiner-elements.pqrs.org/) pro externí klávesnice na Macu, s důrazem na nativní chování vzdálených Windows v Citrix Workspace.
 
-Cílem je sjednotit svalovou paměť při každodenní práci, nikoli plošně prohodit Ctrl a Cmd. Jednotlivé klávesové zkratky se překládají na odpovídající akce macOS, zatímco vestavěná klávesnice MacBooku a vzdálené prostředí mají zůstat co nejblíže nativnímu chování.
+**Jediným zdrojem pravdy je [karabiner.json](karabiner.json).** Obsahuje celý profil, pravidla, pořadí, stav zařízení, Simple Modifications i typ virtuální klávesnice. Samostatné JSON soubory jednotlivých modulů byly odstraněny jako duplicity; jejich původní verze zůstávají v historii Gitu.
 
-## Principy
+## Rychlý start
 
-- Windows-like mapování se vztahuje na **externí klávesnice**, pro které je v Karabineru povoleno Modify events.
-- Vestavěná klávesnice je z pravidel vyloučena pomocí `is_built_in_keyboard: false`.
-- Citrix je vyloučen z obecných přemapování pomocí prefixu bundle identifieru `com.citrix.`. Výjimkou je modul 04b, který zajišťuje standardní F1–F12 i v Citrixu.
-- Modifikátory macOS se globálně neprohazují. Ctrl zůstává Ctrl, Cmd zůstává Cmd a Option odpovídá Alt.
-- V systémových zkratkách se fyzická klávesa Cmd používá také jako ekvivalent Win. Vybrané původní Cmd zkratky tím získávají jiný význam.
-- Pravidla jsou samostatná, aby bylo možné je jednotlivě testovat, vypínat a upravovat.
+Požadavky: macOS, nainstalovaný a funkční Karabiner-Elements, Git a Python 3.8 nebo novější. Referenční export byl pořízen s Karabiner-Elements 17.0.0 (zaznamenaná verze macOS 27.2.1); nejde o deklaraci minimální kompatibility.
 
-## Obsah repozitáře
+Poprvé naklonuj repozitář mimo konfigurační adresář Karabineru:
 
-V adresáři [complex-modifications](complex-modifications/) je sedm samostatných pravidel (82 manipulátorů). Soubory představují jednotlivé objekty pravidel, nikoli kompletní export souboru `karabiner.json`.
-
-| Modul | Rozsah | Počet | Účel |
-| --- | --- | ---: | --- |
-| [01 – Common shortcuts](complex-modifications/Windows-like%2001%20-%20Common%20shortcuts.json) | Lokální aplikace mimo výjimky | 18 | Běžné pracovní a formátovací zkratky |
-| [02 – Text navigation](complex-modifications/Windows-like%2002%20-%20Text%20navigation.json) | Lokální aplikace mimo výjimky a Finder | 14 | Pohyb, výběr a mazání textu |
-| [03 – Browser shortcuts](complex-modifications/Windows-like%2003%20-%20Browser%20shortcuts.json) | Google Chrome | 19 | Karty, navigace, zoom, funkční klávesy |
-| [04 – System shortcuts](complex-modifications/Windows-like%2004%20-%20System%20shortcuts.json) | Lokální aplikace mimo Citrix | 8 | Alt+Tab, Alt+F4, Win zkratky |
-| [05 – Finder shortcuts](complex-modifications/Windows-like%2005%20-%20Finder%20shortcuts.json) | Finder | 9 | Práce se soubory a složkami |
-| [06 – VS Code](complex-modifications/Windows-like%2006%20-%20VS%20Code.json) | Visual Studio Code | 2 | Pilotní přemapování Ctrl+C/V, vyžaduje doplňkové keybindings |
-| [04b – Standard function keys](complex-modifications/Windows-like%2004b%20-%20Standard%20function%20keys.json) | Externí klávesnice včetně Citrixu | 12 | Standardní F1–F12 |
-
-Další soubory:
-
-- [order.txt](complex-modifications/order.txt) – pořadí pravidel shora dolů.
-- [changed-settings.txt](changed-settings.txt) – uložený přehled nastavení: Karabiner-Elements 17.0.0, macOS 27.2.1, ISO virtuální klávesnice, 2 konfigurovaná zařízení a 7 povolených komplexních pravidel. Jde o zaznamenané hodnoty, nikoli deklaraci minimálních podporovaných verzí.
-
-## Instalace a obnovení
-
-1. Nainstaluj Karabiner-Elements z [oficiálního webu](https://karabiner-elements.pqrs.org/) a povol požadované systémové služby, ovladač a oprávnění.
-2. V macOS ponech výchozí mapování modifikačních kláves. V Karabineru zkontroluj **Devices → Modify events** u každé požadované externí klávesnice.
-3. Před změnami zazálohuj existující konfiguraci:
-
-   ```bash
-   cp -p ~/.config/karabiner/karabiner.json \
-     ~/.config/karabiner/karabiner.backup-$(date +%Y%m%d-%H%M%S).json
-   ```
-
-4. Otevři **Complex Modifications → Add your own rule**, vlož obsah příslušného JSON souboru a ulož jej. Takto přidej jednotlivé moduly. Pokud editor nepřijme exportovaný atribut `enabled`, odstraň pouze tento atribut z vkládaného objektu.
-5. Uspořádej pravidla podle [order.txt](complex-modifications/order.txt).
-6. Modul 06 aktivuj až po doplnění a otestování odpovídajících zkratek VS Code (viz níže).
-7. Ověř lokální zkratky, Citrix a vestavěnou klávesnici. Až poté považuj konfiguraci za funkční.
-
-### Pořadí pravidel (důležité)
-
-```text
-01  Common shortcuts
-02  Text navigation
-03  Browser shortcuts
-04  System shortcuts
-05  Finder shortcuts
-06  VS Code
-04b Standard function keys
+```bash
+git clone https://github.com/bukovskyjosef/karabiner.git
+cd karabiner
+python3 scripts/config.py check
+python3 scripts/config.py import
 ```
 
-Karabiner použije první odpovídající komplexní manipulátor. **04b musí být poslední**, jinak zachytí F2, F5, F11 nebo Alt+F4 před specifičtějšími pravidly pro Finder, Chrome a systémové zkratky. Po přidání nového pravidla pořadí zkontroluj.
+Při každé další změně stačí ve složce repozitáře:
+
+```bash
+git pull --ff-only && python3 scripts/config.py import
+```
+
+Import ověří syntaxi JSON a základní strukturu profilů/pravidel, zazálohuje aktuální konfiguraci (pokud se liší) a atomicky nahradí `~/.config/karabiner/karabiner.json`. Identická konfigurace se nepřepisuje. Skript nevyžaduje sudo, nestahuje sám změny a nepoužívá symbolické odkazy.
+
+Karabiner by měl změnu automaticky načíst. Ověř v aplikaci vybraný profil a proveď regresní test; skript neověřuje úplnou kompatibilitu všech manipulátorů ani stav běžící aplikace.
+
+### Export lokálních změn do Gitu
+
+Pokud něco změníš přímo v Karabineru, nejprve aktualizuj repozitář (vyřeš případné lokální změny), potom:
+
+```bash
+python3 scripts/config.py export
+git diff -- karabiner.json
+git add karabiner.json
+git commit -m "Update keyboard configuration"
+git push
+```
+
+Export kopíruje aktuální soubor z Macu do repozitáře. Nic automaticky necommituje ani nepushuje. Před publikací zkontroluj diff, zejména identifikátory zařízení, cesty a shell příkazy: repozitář je veřejný.
+
+### Záloha a návrat zpět
+
+Zálohy před importem jsou mimo Git:
+
+```text
+~/.config/karabiner/manual-backups/karabiner-YYYYMMDD-HHMMSS-ffffff.json
+```
+
+Pro návrat ke konkrétní záloze zobraz její název pomocí:
+
+```bash
+ls -t ~/.config/karabiner/manual-backups/
+```
+
+Poté zkopíruj zvolený soubor (nahraď NAME skutečným názvem):
+
+```bash
+cp -p ~/.config/karabiner/manual-backups/NAME.json ~/.config/karabiner/karabiner.json
+```
+
+Pro trvalé vrácení změny v repozitáři použij standardní git revert a následný import. Před importem si ulož případné lokální změny, které chceš verzovat.
+
+## Struktura
+
+```text
+karabiner.json       # kompletní konfigurace, jediný zdroj pravdy
+scripts/config.py   # check / import / export
+README.md           # dokumentace
+.gitignore          # lokální pomocné soubory
+```
+
+## Principy a pořadí
+
+- Windows-like mapování se vztahuje na externí klávesnice s povoleným Modify events.
+- Vestavěná klávesnice je z komplexních pravidel vyloučena.
+- Citrix je vyloučen z obecných přemapování. Výjimkou je modul 04b (F1–F12); zařízení-specifické Simple Modifications platí i v Citrixu.
+- Modifikátory se globálně neprohazují. Ctrl zůstává Ctrl, Cmd zůstává Cmd a Option odpovídá Alt.
+- V systémových zkratkách se fyzická klávesa Cmd používá také jako ekvivalent Win. Vybrané původní Cmd zkratky tím získávají jiný význam.
+
+Aktivní profil: Default profile. Všech sedm pravidel je v exportu povoleno (82 manipulátorů). Pořadí shora dolů:
+
+| Modul | Počet | Rozsah |
+| --- | ---: | --- |
+| 01 – Common shortcuts | 18 | Lokální aplikace mimo výjimky |
+| 02 – Text navigation | 14 | Lokální aplikace mimo výjimky a Finder |
+| 03 – Browser shortcuts | 19 | Chrome |
+| 04 – System shortcuts | 8 | Lokální aplikace mimo Citrix |
+| 05 – Finder shortcuts | 9 | Finder |
+| 06 – VS Code | 2 | VS Code; vyžaduje doplňkové keybindings |
+| 04b – Standard function keys | 12 | Externí klávesnice včetně Citrixu |
+
+**04b musí být poslední**, protože Karabiner použije první odpovídající komplexní manipulátor. Jinak zachytí F2, F5, F11 nebo Alt+F4 před specifičtějšími pravidly.
 
 ## Přehled klávesových zkratek
 
@@ -146,31 +178,35 @@ Ctrl+C/V/A zajišťuje obecný modul 01. Enter zůstává nativní (např. potvr
 
 Pravidlo převádí Ctrl+C/V na interní kombinace Ctrl+Alt+Shift+Cmd+C/V. Samo o sobě nezajišťuje kopírování ani vkládání: VS Code musí mít odpovídající uživatelské zkratky v `keybindings.json`, které rozlišují editor, terminál a výběr v terminálu.
 
-Tento soubor VS Code v repozitáři není. Bez něj modul raději vypni. Cílem budoucí konfigurace je zachovat Ctrl+C jako přerušení procesu v terminálu bez výběru a umožnit kopírování při výběru. Plný Windows-like profil VS Code ani samostatného terminálu zatím není dokončen.
+Tento soubor VS Code v repozitáři není. Modul 06 je v úplném exportu aktivní; pokud nemáš odpovídající keybindings, vypni jej v Karabineru a změnu případně exportuj. Cílem budoucí konfigurace je zachovat Ctrl+C jako přerušení procesu v terminálu bez výběru a umožnit kopírování při výběru. Plný Windows-like profil VS Code ani samostatného terminálu zatím není dokončen.
 
 ### 04b – Standard function keys
 
 Převádí F1–F12 na odpovídající Fn+F1–F12, pokud systémová proměnná `system.use_fkeys_as_standard_function_keys` není true. Zachovává volitelné modifikátory a platí i v Citrixu. Specifičtější pravidla musí mít přednost.
 
-## Doprovodné nastavení mimo repozitář
+## Zařízení a doprovodné nastavení
 
-Následující nastavení vychází z dosavadního ladění s Logitech ERGO K860 a Citrix Workspace; samotné JSON soubory je nenastavují.
+V uloženém JSONu jsou dvě individuální konfigurace zařízení: Apple klávesnice (vendor 1452, product 835, ignore true) a Logitech ERGO K860 (vendor 1133, product 45913, ignore false). Logitech má skutečně uložené Simple Modification `right_option → right_control`, nikoli jen návrh. Tato změna platí i v Citrixu a znamená ztrátu pravého Option/AltGr. Funkční výsledek pravého Ctrl ještě nemáme potvrzený akceptačním testem. Virtuální klávesnice má typ ISO.
+
+Následující nastavení jsou mimo JSON a import je nemění:
 
 | Oblast | Referenční nastavení |
 | --- | --- |
 | Logitech ERGO K860 | Režim macOS (Fn+O), standardní F1–F12 (Fn Lock, Fn+Esc) |
-| macOS | Výchozí modifikační klávesy |
-| Karabiner | Modify events zapnuto pro požadované externí klávesnice; ISO virtuální klávesnice |
+| macOS | Výchozí modifikační klávesy; povolené služby a oprávnění Karabineru |
 | Citrix Keyboard input mode | Scancode |
 | Citrix Keyboard layout synchronization | Don't sync |
 | Citrix System shortcuts take effect on | Active HDX session |
 | Vzdálené Windows | České rozložení klávesnice |
+| VS Code | Vlastní keybindings.json; není součástí tohoto repozitáře |
 
-Tato konfigurace Citrixu byla zvolena zejména kvůli mrtvým klávesám (diakritika v PSPadu), funkčním klávesám a Ctrl+šipkám. Nesouvisí s oprávněním k přenosu dat nebo sdílené schránce.
+Při připojení nové externí klávesnice zkontroluj v Karabineru Devices → Modify events. Import není úplnou zálohou celého pracovního prostředí: systémové oprávnění, režim fyzické klávesnice, nastavení Citrixu a VS Code zůstávají samostatné.
 
-**Pravý Ctrl na K860:** fyzická klávesa Opt/Ctrl v režimu macOS odesílá `right_option`. Navržené doplňkové zařízení-specifické Simple Modification je `right_option → right_control` pouze pro Logitech (vendor ID 1133, product ID 45913). Tato úprava není v repozitáři uložena ani zde ověřena jako nasazená; znamená ztrátu pravého Option/AltGr. Nepoužívej ji plošně na jiné klávesnice.
+## Otevřené body
 
-Repozitář zatím neobsahuje úplný `karabiner.json`, nastavení jednotlivých zařízení, Simple Modifications, export nastavení Citrixu ani VS Code keybindings. Pro kompletní obnovu je tedy třeba tyto části doplnit ručně.
+- Systémové pravidlo Cmd+E (Win+E) otevírá Finder a může kolidovat s vyhledáváním v Teams. Jeho změna je samostatný úkol; tato reorganizace záměrně nemění žádné zkratky.
+- Modul 06 (VS Code) zůstává pilotní, přestože je v exportu aktivní.
+- Potvrdit pravý Ctrl, formátovací zkratky, Ctrl+Z/Y a stabilitu po restartu.
 
 ## Ověření a údržba
 
