@@ -1,0 +1,275 @@
+{
+    "description": "Windows-like 05 - Finder shortcuts",
+    "manipulators": [
+        {
+            "conditions": [
+                {
+                    "identifiers": [
+                        {
+                            "is_built_in_keyboard": false,
+                            "is_keyboard": true
+                        }
+                    ],
+                    "type": "device_if"
+                },
+                {
+                    "bundle_identifiers": [
+                        "^com\\.apple\\.finder$"
+                    ],
+                    "type": "frontmost_application_if"
+                }
+            ],
+            "from": {
+                "key_code": "f2",
+                "modifiers": { "mandatory": [] }
+            },
+            "to": [
+                {
+                    "key_code": "return_or_enter",
+                    "modifiers": []
+                }
+            ],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "identifiers": [
+                        {
+                            "is_built_in_keyboard": false,
+                            "is_keyboard": true
+                        }
+                    ],
+                    "type": "device_if"
+                },
+                {
+                    "bundle_identifiers": [
+                        "^com\\.apple\\.finder$"
+                    ],
+                    "type": "frontmost_application_if"
+                }
+            ],
+            "from": {
+                "key_code": "delete_forward",
+                "modifiers": { "mandatory": [] }
+            },
+            "to": [
+                {
+                    "key_code": "delete_or_backspace",
+                    "modifiers": ["left_command"]
+                }
+            ],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "identifiers": [
+                        {
+                            "is_built_in_keyboard": false,
+                            "is_keyboard": true
+                        }
+                    ],
+                    "type": "device_if"
+                },
+                {
+                    "bundle_identifiers": [
+                        "^com\\.apple\\.finder$"
+                    ],
+                    "type": "frontmost_application_if"
+                }
+            ],
+            "from": {
+                "key_code": "up_arrow",
+                "modifiers": { "mandatory": ["option"] }
+            },
+            "to": [
+                {
+                    "key_code": "up_arrow",
+                    "modifiers": ["left_command"]
+                }
+            ],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "identifiers": [
+                        {
+                            "is_built_in_keyboard": false,
+                            "is_keyboard": true
+                        }
+                    ],
+                    "type": "device_if"
+                },
+                {
+                    "bundle_identifiers": [
+                        "^com\\.apple\\.finder$"
+                    ],
+                    "type": "frontmost_application_if"
+                }
+            ],
+            "from": {
+                "key_code": "left_arrow",
+                "modifiers": { "mandatory": ["option"] }
+            },
+            "to": [
+                {
+                    "key_code": "open_bracket",
+                    "modifiers": ["left_command"]
+                }
+            ],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "identifiers": [
+                        {
+                            "is_built_in_keyboard": false,
+                            "is_keyboard": true
+                        }
+                    ],
+                    "type": "device_if"
+                },
+                {
+                    "bundle_identifiers": [
+                        "^com\\.apple\\.finder$"
+                    ],
+                    "type": "frontmost_application_if"
+                }
+            ],
+            "from": {
+                "key_code": "right_arrow",
+                "modifiers": { "mandatory": ["option"] }
+            },
+            "to": [
+                {
+                    "key_code": "close_bracket",
+                    "modifiers": ["left_command"]
+                }
+            ],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "identifiers": [
+                        {
+                            "is_built_in_keyboard": false,
+                            "is_keyboard": true
+                        }
+                    ],
+                    "type": "device_if"
+                },
+                {
+                    "bundle_identifiers": [
+                        "^com\\.apple\\.finder$"
+                    ],
+                    "type": "frontmost_application_if"
+                }
+            ],
+            "from": {
+                "key_code": "n",
+                "modifiers": { "mandatory": ["control", "shift"] }
+            },
+            "to": [
+                {
+                    "key_code": "n",
+                    "modifiers": ["left_command", "left_shift"]
+                }
+            ],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "identifiers": [
+                        {
+                            "is_built_in_keyboard": false,
+                            "is_keyboard": true
+                        }
+                    ],
+                    "type": "device_if"
+                },
+                {
+                    "bundle_identifiers": [
+                        "^com\\.apple\\.finder$"
+                    ],
+                    "type": "frontmost_application_if"
+                }
+            ],
+            "from": {
+                "key_code": "t",
+                "modifiers": { "mandatory": ["control"] }
+            },
+            "to": [
+                {
+                    "key_code": "t",
+                    "modifiers": ["left_command"]
+                }
+            ],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "identifiers": [
+                        {
+                            "is_built_in_keyboard": false,
+                            "is_keyboard": true
+                        }
+                    ],
+                    "type": "device_if"
+                },
+                {
+                    "bundle_identifiers": [
+                        "^com\\.apple\\.finder$"
+                    ],
+                    "type": "frontmost_application_if"
+                }
+            ],
+            "from": {
+                "key_code": "l",
+                "modifiers": { "mandatory": ["control"] }
+            },
+            "to": [
+                {
+                    "key_code": "g",
+                    "modifiers": ["left_command", "left_shift"]
+                }
+            ],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "identifiers": [
+                        {
+                            "is_built_in_keyboard": false,
+                            "is_keyboard": true
+                        }
+                    ],
+                    "type": "device_if"
+                },
+                {
+                    "bundle_identifiers": [
+                        "^com\\.apple\\.finder$"
+                    ],
+                    "type": "frontmost_application_if"
+                }
+            ],
+            "from": {
+                "key_code": "v",
+                "modifiers": { "mandatory": ["control", "shift"] }
+            },
+            "to": [
+                {
+                    "key_code": "v",
+                    "modifiers": ["left_command", "left_option"]
+                }
+            ],
+            "type": "basic"
+        }
+    ]
+}
