@@ -1,5 +1,17 @@
 # Akceptační testy
 
+## Nativní mazání a Enter ve Finderu – čeká na akceptaci
+
+Použij pouze zkušební soubor, který můžeš přesunout do koše.
+
+| ID | Vstup ve Finderu | Očekávaný výsledek | Výsledek |
+| --- | --- | --- | --- |
+| FND-08 | Samotný Delete | Vybraný soubor zůstane na místě | Čeká |
+| FND-08 | Cmd+Backspace | Přesun zkušebního souboru do koše | Čeká |
+| FND-07 | Enter na vybraném souboru | Přejmenování, Enter potvrdí název | Čeká |
+
+Shift+Delete a Cmd+Option+Backspace nejsou nově mapovány; destruktivní test trvalého mazání není pro tuto změnu nutný. Ostatní moduly a Citrix se nemění.
+
 ## Revize `2ceced0` – cílená lokální akceptace 11. 12. 2026
 
 **Výsledek: 5/5 PASS.** Potvrzeno uživatelem. Bez dalších poznámek. Citrix a širší regresní testy záměrně odloženy.

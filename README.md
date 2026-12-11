@@ -81,7 +81,7 @@ docs/               # katalog požadavků a akceptačních testů
 - Modifikátory se globálně neprohazují. Ctrl zůstává Ctrl, Cmd zůstává Cmd a Option odpovídá Alt.
 - V lokálních systémových zkratkách se Cmd používá jako ekvivalent Win pouze pro vybrané akce. Lokální otevření Finderu a výstřižky tímto způsobem jsou výslovně mimo rozsah. V Citrixu má fyzický popisek Start znamenat Win a popisek Alt znamenat Alt.
 
-Aktivní profil: Default profile. V konfiguraci je osm aktivních pravidel (82 manipulátorů). Pořadí shora dolů:
+Aktivní profil: Default profile. V konfiguraci je osm aktivních pravidel (81 manipulátorů). Pořadí shora dolů:
 
 | Modul | Počet | Rozsah |
 | --- | ---: | --- |
@@ -89,7 +89,7 @@ Aktivní profil: Default profile. V konfiguraci je osm aktivních pravidel (82 m
 | 02 – Text navigation | 14 | Lokální aplikace mimo výjimky a Finder |
 | 03 – Browser shortcuts | 19 | Chrome |
 | 04 – System shortcuts | 6 | Lokální aplikace mimo Citrix |
-| 05 – Finder shortcuts | 9 | Finder |
+| 05 – Finder shortcuts | 8 | Finder |
 | 06 – VS Code | 2 | VS Code; vyžaduje doplňkové keybindings |
 | 04c – Citrix Logitech left modifiers | 2 | Logitech K860 pouze v Citrixu |
 | 04b – Standard function keys | 12 | Externí klávesnice včetně Citrixu |
@@ -164,7 +164,8 @@ Alt+Tab používá `to_if_other_key_pressed`, takže lze držet Alt a opakovaně
 | Vstup | Akce |
 | --- | --- |
 | F2 | Přejmenovat |
-| Delete | Přesunout do koše |
+| Cmd+Backspace | Přesunout do koše (nativní macOS, bez mapování) |
+| Cmd+Option+Backspace | Trvale odstranit (nativní macOS, bez mapování) |
 | Alt+↑ | Nadřazená složka |
 | Alt+← / → | Zpět / vpřed |
 | Ctrl+Shift+N | Nová složka |
@@ -172,7 +173,7 @@ Alt+Tab používá `to_if_other_key_pressed`, takže lze držet Alt a opakovaně
 | Ctrl+L | Přejít do složky (Cmd+Shift+G) |
 | Ctrl+C, poté Ctrl+Shift+V | Přesunout zkopírované soubory |
 
-Ctrl+C/V/A zajišťuje obecný modul 01. Enter zůstává nativní (např. potvrzení přejmenování). Přesun souborů přes Ctrl+X a Ctrl+V není implementován. Delete se může jinak chovat v textovém poli Finderu než v seznamu souborů.
+Ctrl+C/V/A zajišťuje obecný modul 01. Enter zůstává nativní (přejmenování vybraného souboru, potvrzení názvu). F2 zůstává doplňkovým aliasem pro přejmenování. Mazání souborů samotným Delete nebo Shift+Delete ve stylu Windows je výslovně OUT OF SCOPE: obě kombinace jsou bez vlastního přemapování. Přesun souborů přes Ctrl+X a Ctrl+V není implementován.
 
 ### 06 – VS Code (pilot)
 
@@ -214,7 +215,7 @@ Aktuální lidsky čitelný katalog je v [docs/README.md](docs/README.md). Rozli
 
 Při každé změně nejprve zazálohuj konfiguraci, měň pouze jeden modul, zkontroluj jeho pořadí a proveď regresní test.
 
-- Lokální macOS: Ctrl+C/V/A, Ctrl+šipky, Home/End včetně Shift, Chrome karty a zoom, Alt+Tab, Alt+F4, Finder F2.
+- Lokální macOS: Ctrl+C/V/A, Ctrl+šipky, Home/End včetně Shift, Chrome karty a zoom, Alt+Tab, Alt+F4, Finder F2, nativní Enter a Cmd+Backspace; samotný Delete nesmí přesouvat soubory do koše.
 - Citrix: Ctrl+C/V **uvnitř vzdálených Windows**, Ctrl+šipky, Win+E/R/Shift+S, Alt+Tab/F4, F2/F5, česká diakritika v PSPadu.
 - Vestavěná klávesnice: zachované nativní chování.
 - Po restartu: ověř, že se Karabiner a virtuální HID ovladač inicializovaly a externí klávesnice je skutečně přemapována.

@@ -1913,36 +1913,6 @@
                                     }
                                 ],
                                 "from": {
-                                    "key_code": "delete_forward",
-                                    "modifiers": { "mandatory": [] }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "delete_or_backspace",
-                                        "modifiers": ["left_command"]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "identifiers": [
-                                            {
-                                                "is_built_in_keyboard": false,
-                                                "is_keyboard": true
-                                            }
-                                        ],
-                                        "type": "device_if"
-                                    },
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.finder$"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    }
-                                ],
-                                "from": {
                                     "key_code": "up_arrow",
                                     "modifiers": { "mandatory": ["option"] }
                                 },
